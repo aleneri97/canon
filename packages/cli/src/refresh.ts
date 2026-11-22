@@ -70,25 +70,34 @@ export function createFetchJson(options: FetchOptions = {}): Fetcher {
   };
 
   const attempt = async (url: string, headers: Record<string, string>, left: number): Promise<unknown> => {
-    let response: Response;
-    try {
-      response = await request(url, {
-        headers: { 'User-Agent': HTTP.userAgent, ...headers },
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-    } catch (error) {
-      if (left === 0) throw error;
+    // Not AbortSignal.timeout: its timer does not keep Node running, so a request that never answers could let the
+    // process end before the request is abandoned.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const retry = async (): Promise<unknown> => {
+      clearTimeout(timer);
       await new Promise((resume) => setTimeout(resume, backoffMs * (retries - left + 1)));
       return attempt(url, headers, left - 1);
-    }
-    if (!response.ok) {
-      if (transient(response.status) && left > 0) {
-        await new Promise((resume) => setTimeout(resume, backoffMs * (retries - left + 1)));
-        return attempt(url, headers, left - 1);
+    };
+    try {
+      let response: Response;
+      try {
+        response = await request(url, {
+          headers: { 'User-Agent': HTTP.userAgent, ...headers },
+          signal: controller.signal,
+        });
+      } catch (error) {
+        if (left === 0) throw error;
+        return await retry();
       }
-      throw new CanonError(ERROR_CODE.SOURCE_FAILED, messages.refresh.httpStatus(url, response.status));
+      if (!response.ok) {
+        if (transient(response.status) && left > 0) return await retry();
+        throw new CanonError(ERROR_CODE.SOURCE_FAILED, messages.refresh.httpStatus(url, response.status));
+      }
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
     }
-    return response.json();
   };
 
   return async (url, headers) => {

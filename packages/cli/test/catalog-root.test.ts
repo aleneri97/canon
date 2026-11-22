@@ -63,6 +63,7 @@ test('an engine copied without its catalog still prints help, and create asks fo
   const src = join(engineRoot, 'packages', 'cli', 'src');
   mkdirSync(src, { recursive: true });
   cpSync(join(CANON_ROOT, 'packages', 'cli', 'src'), src, { recursive: true });
+  cpSync(join(CANON_ROOT, 'packages', 'cli', 'package.json'), join(engineRoot, 'packages', 'cli', 'package.json'));
   const env = { ...process.env, [CATALOG_ENV]: '', NO_COLOR: '1' };
   const run = (...args: string[]) =>
     spawnSync(process.execPath, [join(src, 'canon.ts'), ...args], { cwd: engineRoot, env, encoding: 'utf8' });

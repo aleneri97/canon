@@ -7,6 +7,7 @@ import {
   ASSEMBLE,
   AT_ROOT,
   BLOCK_MARKER,
+  CANON_VERSION,
   CAPABILITY,
   CORE_MODULE,
   CUSTOM_RECIPE,
@@ -75,7 +76,7 @@ import {
 } from './steps.ts';
 import { compatError, daysSinceCheck, describe, loadVersions, resolveVersions, templateValues } from './versions.ts';
 
-export const CANON_VERSION = '0.1.0';
+export { CANON_VERSION };
 
 const LABEL_GAP = 3;
 const UNTOUCHED_ACTIONS: Outcome['action'][] = ['unchanged', 'left-untouched', 'package-managed', 'ejected'];

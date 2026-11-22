@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -5,6 +6,13 @@ import { fileURLToPath } from 'node:url';
 export const CANON_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 export const ENCODING = 'utf8';
+
+// Read from the package, so the version canon reports is the one it was released as.
+export const CANON_VERSION = (
+  JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), ENCODING)) as {
+    version: string;
+  }
+).version;
 
 export const INDENT = '  ';
 
@@ -518,7 +526,7 @@ export const DEFAULT_USAGE_DAYS = 30;
 export const MCP = {
   jsonrpc: '2.0',
   protocolVersion: '2024-11-05',
-  client: { name: 'canon', version: '0.1.0' },
+  client: { name: 'canon', version: CANON_VERSION },
   initialize: 'initialize',
   initialized: 'notifications/initialized',
   list: 'tools/list',

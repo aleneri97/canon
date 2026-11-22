@@ -4,6 +4,14 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-21
+
+### Fixed
+
+- `canon refresh` gives up on a registry request that never answers with a timer that keeps Node running. Before, the process could end with the request still pending, and the engine tests failed on Node 22.18.
+
+## [0.1.0] - 2026-11-21
+
 ### Added
 
 - First public release of the engine.
@@ -15,3 +23,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - `--catalog <folder>` and `CANON_CATALOG` to read a catalog from anywhere; `canon help <command>` for the usage of one command.
 - `examples/catalog`: a small catalog that works, with twelve modules and three recipes.
 - Documentation: architecture, the catalog format and the command reference.
+
+[Unreleased]: https://github.com/aleneri97/canon/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/aleneri97/canon/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/aleneri97/canon/releases/tag/v0.1.0

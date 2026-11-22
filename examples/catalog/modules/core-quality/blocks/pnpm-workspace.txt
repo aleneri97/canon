@@ -1,0 +1,5 @@
+# pnpm 11 does not run dependency install scripts until they are approved,
+# and `{{packageManager}} install` fails if one has an undecided script.
+# lefthook does not need its own: the `prepare` script installs the hook.
+allowBuilds:
+  lefthook: false

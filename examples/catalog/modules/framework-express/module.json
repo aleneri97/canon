@@ -1,0 +1,53 @@
+{
+  "id": "framework-express",
+  "kind": "foundation",
+  "status": "trial",
+  "category": "framework-api",
+  "label": "Express",
+  "bestFor": "The best-known Node server, with the most middleware and the least imposed structure; routes are plain functions and the contract is one Zod definition",
+  "reason": "Express is a minimal API server: a handler, a router and the largest set of middleware. It has no scaffolder worth running, so canon writes its base, and a route states its Zod contract once, which validates the body and can feed an OpenAPI document",
+  "provides": ["framework:express", "api"],
+  "requires": ["lang:typescript"],
+  "conflicts": [],
+  "packages": ["express", "@types/express", "tsx"],
+  "app": "api",
+  "files": [
+    { "path": "package.json", "mode": "merged", "assemble": "json", "blocks": ["package-express.json"] },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "managed",
+      "assemble": "lines",
+      "blocks": ["pnpm-workspace.txt"],
+      "at": "root"
+    },
+    { "path": ".gitignore", "mode": "merged", "assemble": "lines", "blocks": ["gitignore.txt"] },
+    { "path": "biome.json", "mode": "managed", "assemble": "json", "blocks": ["biome-express.json"] },
+    { "path": "tsconfig.json", "mode": "managed", "assemble": "json", "blocks": ["tsconfig-express.json"] },
+    { "path": "tsconfig.build.json", "template": "tsconfig-build.tpl", "mode": "managed" },
+    { "path": "vitest.config.ts", "template": "vitest-config.tpl", "mode": "managed" },
+    { "path": "src/main.ts", "template": "main.tpl", "mode": "seeded" },
+    { "path": "src/server.ts", "template": "server.tpl", "mode": "seeded" },
+    { "path": "src/server.spec.ts", "template": "server-spec.tpl", "mode": "seeded" },
+    { "path": "src/app.ts", "template": "app.tpl", "mode": "seeded" },
+    { "path": "src/app.spec.ts", "template": "app-spec.tpl", "mode": "seeded" },
+    { "path": "src/common/route.ts", "template": "route.tpl", "mode": "seeded" },
+    { "path": "src/common/route.spec.ts", "template": "route-spec.tpl", "mode": "seeded" },
+    { "path": "src/health/health.handlers.ts", "template": "health-handlers.tpl", "mode": "seeded" },
+    { "path": "src/health/health.handlers.spec.ts", "template": "health-handlers-spec.tpl", "mode": "seeded" },
+    { "path": "test/helpers/listen.ts", "template": "listen-helper.tpl", "mode": "seeded" }
+  ],
+  "reviewedAt": "2026-10-05",
+  "reviewEvery": "6 months",
+  "watch": [
+    "there is no scaffold on purpose: `express-generator` is Express 4.16 in CommonJS JavaScript from 2018 and nothing of it survives, and Express has no TypeScript scaffolder. canon writes the base. The Node-only setup that core-quality, testing-vitest and validation-zod give a project without a scaffold is not enough to lean on: in a monorepo the `scaffold` capability comes from the web app and those blocks do not reach the API, so this module's own blocks carry `type: module`, the `typecheck` and `test` scripts, Vitest, `@types/node` and the whole tsconfig; in a single app the same keys arrive twice and agree. What the three modules skip when Express is chosen is only their placeholder `src/index.ts`, its test and the Node env",
+    "Express 5, not the 4 the generator writes: a handler that returns a rejected promise reaches the error handler by itself, so there is no wrapper around async handlers",
+    "a route is `defineRoute(contract, handler)` from src/common/route.ts, canon's own and about forty lines: the contract (method, path, `operationId`, tags, the Zod schema of the body, the responses) is stated once, the body is validated before the handler runs (400 with `z.flattenError`) and the contracts are kept on the app (`registerRoutes`), where the OpenAPI module reads them. No library was used because none states a route and its document together for Express",
+    "src/main.ts and src/app.ts are skeletons with slots (`instrument`, `imports`, `shutdown` and `middleware`, `routes`, `setup`); `setup` comes before the 404 and the error handler, which are last, as Express needs",
+    "`tsx` runs `dev` (`tsx watch src/main.ts`); its install script is denied in `allowBuilds` with esbuild's",
+    "tsconfig builds on the Node-only one: it takes `noEmit` and `allowImportingTsExtensions` away, emits to `dist` from `tsconfig.build.json` (specs and `test/` left out) and includes every `.ts` file for the typecheck",
+    "the server closes on SIGTERM and SIGINT; modules that hold a connection add their own close to the `shutdown` slot",
+    "the server starts through `startServer` (src/server.ts), which rejects when `listen` fails: Express 5 hands that error (a port another program holds) to the `app.listen` callback, and a callback that ignores it printed `Listening` with no socket (found when a web app already held the port). The spec helper starts its app through it too",
+    "a route file is `*.handlers.ts` (an array of routes made by `defineRoute`), and specs call the app through `listen()` (test/helpers/listen.ts) and `fetch`, so there is no HTTP test library"
+  ],
+  "history": [{ "to": "trial", "at": "2026-11-21", "by": "canon", "reason": "shipped in the example catalog" }]
+}

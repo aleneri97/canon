@@ -1,0 +1,71 @@
+{
+  "id": "contracts-zod",
+  "kind": "addon",
+  "status": "trial",
+  "auto": true,
+  "reason": "The web and the API agree on what a request looks like because they import the same schema, not because two copies happen to match",
+  "provides": ["contracts"],
+  "requires": ["topology:monorepo"],
+  "conflicts": [],
+  "packages": ["zod"],
+  "files": [
+    {
+      "path": "packages/contracts/package.json",
+      "mode": "merged",
+      "assemble": "json",
+      "at": "root",
+      "requires": ["api", "ui"],
+      "blocks": ["contracts-package.json"]
+    },
+    {
+      "path": "packages/contracts/tsconfig.json",
+      "template": "contracts-tsconfig.tpl",
+      "mode": "managed",
+      "at": "root",
+      "requires": ["api", "ui"]
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "template": "contracts-index.tpl",
+      "mode": "seeded",
+      "at": "root",
+      "requires": ["api", "ui"]
+    },
+    {
+      "path": "packages/contracts/src/notes.ts",
+      "template": "contracts-notes.tpl",
+      "mode": "seeded",
+      "at": "root",
+      "requires": ["api", "ui"]
+    },
+    {
+      "path": "package.json",
+      "mode": "merged",
+      "assemble": "json",
+      "at": "root",
+      "requires": ["api", "ui"],
+      "blocks": ["package-contracts-root.json"]
+    },
+    {
+      "path": "package.json",
+      "mode": "merged",
+      "assemble": "json",
+      "blocks": [{ "name": "package-contracts-web.json", "requires": ["ui"] }]
+    },
+    { "path": "src/notes/validate-note.ts", "template": "validate-note.tpl", "mode": "seeded", "requires": ["spa"] },
+    {
+      "path": "src/notes/validate-note.spec.ts",
+      "template": "validate-note-spec.tpl",
+      "mode": "seeded",
+      "requires": ["spa"]
+    }
+  ],
+  "reviewedAt": "2026-09-25",
+  "reviewEvery": "6 months",
+  "watch": [
+    "it compiles to dist/ because Node refuses to strip types inside node_modules, so the package ships plain JavaScript; `prepare` builds it on install and the root typecheck and test rebuild it first (`build:contracts`)",
+    "the API and the contracts must resolve one copy of zod (both take zodVersion): z.toJSONSchema reads the schemas the contracts built",
+    "it lands in both apps only to give their package.json the workspace dependency and the web its example (`src/notes`); the package itself is a root file"
+  ],
+  "history": [{ "to": "trial", "at": "2026-11-21", "by": "canon", "reason": "shipped in the example catalog" }]
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+.env
+
+# Projects created while trying canon
+/sandbox/
+/examples/catalog/sandbox/
+# Evidence is per machine and per commit: whoever uses the example runs canon matrix
+/examples/catalog/matrix-results.json

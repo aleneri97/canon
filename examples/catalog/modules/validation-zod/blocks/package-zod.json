@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "zod": "{{zodVersion}}"
+  },
+  "devDependencies": {
+    "@types/node": "{{typesNodeVersion}}"
+  }
+}

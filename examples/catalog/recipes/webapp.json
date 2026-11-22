@@ -1,0 +1,9 @@
+{
+  "id": "webapp",
+  "name": "WebApp",
+  "description": "A React app built with Vite and styled with Tailwind, with no API.",
+  "status": "trial",
+  "topology": "single-app",
+  "modules": ["core-quality", "agent-workflow", "framework-react-vite", "styling-tailwind"],
+  "asks": ["projectName", "locale"]
+}

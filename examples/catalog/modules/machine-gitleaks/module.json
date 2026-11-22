@@ -1,0 +1,29 @@
+{
+  "id": "machine-gitleaks",
+  "kind": "machine",
+  "status": "approved",
+  "auto": true,
+  "label": "Gitleaks",
+  "reason": "core-quality's pre-commit hook and its secrets script run the gitleaks binary; without it the first commit fails, so create says so up front",
+  "provides": [],
+  "requires": ["quality"],
+  "conflicts": [],
+  "machine": {
+    "bin": "gitleaks",
+    "check": ["gitleaks", "version"],
+    "install": { "darwin": ["brew", "install", "gitleaks"] },
+    "scope": "project"
+  },
+  "reviewedAt": "2026-09-24",
+  "reviewEvery": "6 months",
+  "watch": ["it is a binary, not an npm package: the hook itself is per project, in lefthook.yml"],
+  "history": [
+    {
+      "to": "approved",
+      "at": "2026-11-21",
+      "by": "canon",
+      "reason": "shipped in the example catalog; run canon matrix on your machine before you approve it"
+    }
+  ],
+  "files": []
+}

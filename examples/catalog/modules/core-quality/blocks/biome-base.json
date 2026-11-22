@@ -1,0 +1,23 @@
+{
+  "$schema": "https://biomejs.dev/schemas/{{biomeVersion}}/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/.canon", "!**/.canon.json", "!**/*.md"] },
+  "formatter": {
+    "enabled": true,
+    "useEditorconfig": true,
+    "lineWidth": 128
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "complexity": { "noExcessiveCognitiveComplexity": "warn" },
+      "correctness": { "noUnusedVariables": "error", "noUnusedImports": "error" },
+      "style": { "noNonNullAssertion": "error", "useConst": "error" },
+      "suspicious": { "noExplicitAny": "error", "noConsole": "warn" }
+    }
+  },
+  "javascript": {
+    "formatter": { "quoteStyle": "single", "semicolons": "always", "trailingCommas": "all" }
+  }
+}

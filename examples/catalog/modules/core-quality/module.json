@@ -1,0 +1,114 @@
+{
+  "id": "core-quality",
+  "kind": "core",
+  "status": "approved",
+  "reason": "Every project shares the same command contract and the same quality rules, so switching projects does not mean switching habits",
+  "provides": ["quality", "editor-config", "package-manager", "lang:typescript"],
+  "requires": [],
+  "conflicts": [],
+  "commands": [
+    { "run": ["git", "init", "--initial-branch=main"], "at": "root" },
+    { "run": ["{{packageManager}}", "install"], "at": "root" },
+    { "run": ["{{packageManager}}", "exec", "biome", "check", "--write", "."], "stage": "finish", "at": "root" },
+    { "run": ["git", "add", "-A"], "afterState": true, "at": "root" },
+    {
+      "run": ["git", "commit", "-m", "chore: create project with canon"],
+      "afterState": true,
+      "mayFail": true,
+      "at": "root"
+    }
+  ],
+  "remove": [
+    { "path": ".prettierrc" },
+    { "path": ".editorconfig", "requires": ["topology:monorepo"] },
+    { "path": "README.md", "requires": ["topology:monorepo"] }
+  ],
+  "files": [
+    { "path": ".editorconfig", "template": "editorconfig.tpl", "mode": "managed", "at": "root" },
+    { "path": "biome.json", "mode": "managed", "assemble": "json", "blocks": ["biome-base.json"], "at": "root" },
+    {
+      "path": "biome.json",
+      "mode": "managed",
+      "assemble": "json",
+      "blocks": [{ "name": "biome-app.json", "requires": ["topology:monorepo"] }]
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "managed",
+      "assemble": "json",
+      "blocks": [{ "name": "tsconfig-node.json", "unless": ["scaffold"] }, "tsconfig-strict.json"]
+    },
+    { "path": "lefthook.yml", "template": "lefthook.tpl", "mode": "managed", "at": "root" },
+    { "path": ".nvmrc", "template": "nvmrc.tpl", "mode": "managed", "at": "root" },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "managed",
+      "assemble": "lines",
+      "blocks": [{ "name": "pnpm-workspace-monorepo.txt", "requires": ["topology:monorepo"] }, "pnpm-workspace.txt"],
+      "at": "root"
+    },
+    {
+      "path": "package.json",
+      "mode": "merged",
+      "assemble": "json",
+      "at": "root",
+      "blocks": [
+        "package-identity.json",
+        { "name": "package-tooling.json", "unless": ["topology:monorepo"] },
+        { "name": "package-tooling-monorepo.json", "requires": ["topology:monorepo"] },
+        { "name": "package-dev-dependencies.json", "keepExisting": true }
+      ]
+    },
+    {
+      "path": "package.json",
+      "mode": "merged",
+      "assemble": "json",
+      "blocks": [
+        { "name": "package-identity-app.json", "requires": ["topology:monorepo"] },
+        { "name": "package-module.json", "unless": ["scaffold"] },
+        { "name": "package-node.json", "unless": ["scaffold"] },
+        "package-cleanup.json"
+      ]
+    },
+    { "path": ".gitignore", "mode": "merged", "assemble": "lines", "blocks": ["gitignore.txt"], "at": "root" },
+    {
+      "path": "src/index.ts",
+      "mode": "seeded",
+      "assemble": "lines",
+      "blocks": [{ "name": "index.ts.txt", "unless": ["scaffold", "framework:express"] }],
+      "unless": ["scaffold", "framework:express"]
+    },
+    {
+      "path": "docs/canon.md",
+      "mode": "managed",
+      "assemble": "markdown",
+      "blocks": [
+        "canon-intro.md",
+        "canon-modules.md",
+        "canon-machine.md",
+        { "name": "canon-guards.md", "unless": ["rigor:production"] }
+      ],
+      "at": "root"
+    },
+    { "path": "README.md", "template": "readme.tpl", "mode": "seeded", "at": "root" }
+  ],
+  "reviewedAt": "2026-09-19",
+  "reviewEvery": "6 months",
+  "watch": [
+    "typescript has no hold: a framework bounds it through versions.json constraints, and a project without one gets the highest of its channel",
+    "Gitleaks is a binary, not an npm package: the hook fails without it and the README explains it",
+    "Biome's final write is load-bearing, not cosmetic: verbatimModuleSyntax breaks the code some ng add schematics write until Biome rewrites their imports",
+    "git init comes first: the prepare script runs lefthook install, and pnpm install fails outside a git repository",
+    "the first commit runs after .canon.json is written (afterState), so it captures the finished tree, like ng new without --skip-git; it is allowed to fail (mayFail) since it depends on a git identity and on gitleaks being installed",
+    "a foundation without a scaffold (Express) inherits the Node-only setup (`type: module`, the `typecheck` script, a strict tsconfig) but not the placeholder `src/index.ts`: it has its own entry, `src/main.ts`",
+    "Biome leaves `*.md` out: from 2.6 it formats Markdown and reads a `---` front matter block as a setext heading; the Markdown here is written by people and agents, and its formatting is theirs"
+  ],
+  "history": [
+    {
+      "to": "approved",
+      "at": "2026-11-21",
+      "by": "canon",
+      "reason": "shipped in the example catalog; run canon matrix on your machine before you approve it"
+    }
+  ]
+}

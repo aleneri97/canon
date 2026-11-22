@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "@tailwindcss/vite": "{{tailwindcssViteVersion}}",
+    "tailwindcss": "{{tailwindcssVersion}}"
+  }
+}

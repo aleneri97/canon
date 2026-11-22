@@ -1,0 +1,12 @@
+{
+  "bases": ["webapp", "api"],
+  "extra": [
+    {
+      "id": "plain",
+      "why": "a project without a framework",
+      "modules": ["core-quality", "agent-workflow"],
+      "base": "webapp"
+    }
+  ],
+  "pairs": []
+}

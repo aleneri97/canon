@@ -1,0 +1,2 @@
+// Placeholder so `typecheck` has something to read; replace it with your code.
+export {};

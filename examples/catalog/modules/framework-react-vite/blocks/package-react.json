@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "lint": null,
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "{{testingLibraryDomVersion}}",
+    "@testing-library/react": "{{testingLibraryReactVersion}}",
+    "jsdom": "{{jsdomVersion}}",
+    "oxlint": null,
+    "vitest": "{{vitestVersion}}"
+  }
+}

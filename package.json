@@ -1,0 +1,35 @@
+{
+  "name": "canon",
+  "version": "0.1.0",
+  "description": "Creates projects from a catalog of your own conventions, on top of the official scaffolders.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aleneri97/canon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aleneri97/canon/issues"
+  },
+  "homepage": "https://github.com/aleneri97/canon#readme",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.6.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "canon": "node packages/cli/src/canon.ts",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test packages/cli/test/*.test.ts",
+    "test:engine": "node --test packages/cli/test/*.test.ts",
+    "catalog": "mkdir -p sandbox && cd sandbox && node ../packages/cli/src/canon.ts --catalog ../examples/catalog catalog",
+    "demo": "mkdir -p sandbox && cd sandbox && node ../packages/cli/src/canon.ts --catalog ../examples/catalog"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.5",
+    "@types/node": "24.19.1",
+    "typescript": "7.0.2"
+  }
+}

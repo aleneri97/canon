@@ -1,0 +1,28 @@
+name: Feature request
+description: Something the engine could do that it does not
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do and cannot. Start from the problem, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: How you imagine it working, and what you do today instead.
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Where does it belong?
+      description: The engine reads a catalog and never carries what a project receives. If this needs a change in the engine only because of one module, say so.
+      options:
+        - The engine (packages/cli)
+        - The example catalog
+        - The documentation
+        - I am not sure
+    validations:
+      required: true

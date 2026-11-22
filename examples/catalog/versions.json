@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "_comment": [
+    "No template writes a version by hand; they all ask for it from here.",
+    "Each entry declares a CHANNEL (the policy) and a RESOLUTION (today's number).",
+    "`canon refresh` re-resolves the channels against their sources and proposes the changes for approval.",
+    "`node` follows the Active LTS: `canon refresh` shows an announced LTS as Upcoming (26, from 2026-10-28) and applies it only from that date.",
+    "`tools` run in CI and are not installed in the project; their `resolved` has no prefix, the template adds the `v` each source wants.",
+    "`pin` is the commit (or image digest) of that version, for references a workflow must pin by hash: zizmor rejects tag-only ones."
+  ],
+  "runtime": {
+    "node": { "channel": "lts-active", "source": "endoflife.date/nodejs", "resolved": "26", "resolvedAt": "2026-11-09" }
+  },
+  "packageManager": {
+    "name": "pnpm",
+    "channel": "latest-stable",
+    "source": "npm:pnpm",
+    "resolved": "12.18.0",
+    "resolvedAt": "2026-11-09"
+  },
+  "packages": {
+    "@biomejs/biome": {
+      "channel": "latest-stable",
+      "source": "npm",
+      "resolved": "2.6.6",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "biomeVersion"
+    },
+    "lefthook": {
+      "channel": "latest-stable",
+      "source": "npm",
+      "resolved": "2.2.2",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "lefthookVersion"
+    },
+    "knip": {
+      "channel": "latest-stable",
+      "source": "npm",
+      "resolved": "6.44.2",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "knipVersion"
+    },
+    "typescript": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "7.0.2",
+      "resolvedAt": "2026-04-02",
+      "templateValue": "typescriptVersion",
+      "candidates": ["7.0.2", "6.0.3"]
+    },
+    "vitest": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "5.1.0",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "vitestVersion",
+      "candidates": ["5.1.0", "5.0.5", "4.1.12", "4.0.18"]
+    },
+    "zod": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "4.6.7",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "zodVersion",
+      "candidates": ["4.6.7", "4.5.4", "4.4.3", "4.3.6", "4.2.1", "4.1.13", "4.0.17", "3.25.76"]
+    },
+    "create-vite": {
+      "channel": "latest-stable",
+      "source": "npm",
+      "resolved": "9.3.4",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "createViteVersion"
+    },
+    "jsdom": {
+      "channel": "latest-stable",
+      "source": "npm",
+      "resolved": "31.0.0",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "jsdomVersion",
+      "candidates": ["31.0.0", "30.1.3", "30.0.1"]
+    },
+    "@testing-library/react": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "16.3.3",
+      "resolvedAt": "2026-10-06",
+      "templateValue": "testingLibraryReactVersion"
+    },
+    "@testing-library/dom": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "10.4.2",
+      "resolvedAt": "2026-10-06",
+      "templateValue": "testingLibraryDomVersion",
+      "candidates": ["10.4.2", "10.3.2", "10.2.0", "10.1.0", "10.0.0"]
+    },
+    "tailwindcss": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "4.3.5",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "tailwindcssVersion",
+      "candidates": ["4.3.5", "4.2.4", "4.1.18", "4.0.17", "3.4.19", "3.3.7", "3.2.7", "3.1.8"]
+    },
+    "@tailwindcss/vite": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "4.3.5",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "tailwindcssViteVersion"
+    },
+    "express": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "5.3.0",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "expressVersion",
+      "candidates": ["5.3.0", "5.2.1", "5.1.0", "5.0.1", "4.22.3", "4.21.2", "4.20.0", "4.19.2"]
+    },
+    "@types/express": {
+      "channel": "latest-stable",
+      "source": "npm",
+      "resolved": "5.0.6",
+      "resolvedAt": "2026-10-05",
+      "templateValue": "typesExpressVersion"
+    },
+    "tsx": {
+      "channel": "latest-stable",
+      "source": "npm",
+      "resolved": "4.23.15",
+      "resolvedAt": "2026-10-05",
+      "templateValue": "tsxVersion"
+    },
+    "@types/node": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "24.19.2",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "typesNodeVersion",
+      "candidates": ["24.19.2", "24.13.6", "24.12.4", "24.11.2", "24.10.15", "24.9.2", "24.8.1", "24.7.2"]
+    },
+    "vite": {
+      "channel": "latest-minor",
+      "source": "npm",
+      "resolved": "8.3.6",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "viteVersion",
+      "candidates": ["8.3.6", "8.2.6", "8.1.7", "8.0.16", "7.3.8", "7.2.7", "7.1.12", "7.0.8"]
+    }
+  },
+  "tools": {
+    "actions/checkout": {
+      "channel": "latest-stable",
+      "source": "github:actions/checkout",
+      "resolved": "7.0.1",
+      "resolvedAt": "2026-09-20",
+      "pin": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "templateValue": "checkoutVersion"
+    },
+    "pnpm/action-setup": {
+      "channel": "latest-stable",
+      "source": "github:pnpm/action-setup",
+      "resolved": "6.1.1",
+      "resolvedAt": "2026-11-09",
+      "pin": "73e46992e05b19abd31f2f3c20e0e7370d762115",
+      "templateValue": "pnpmActionSetupVersion"
+    },
+    "actions/setup-node": {
+      "channel": "latest-stable",
+      "source": "github:actions/setup-node",
+      "resolved": "7.1.0",
+      "resolvedAt": "2026-11-09",
+      "pin": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+      "templateValue": "setupNodeVersion"
+    },
+    "zizmor": {
+      "channel": "latest-stable",
+      "source": "pypi:zizmor",
+      "resolved": "1.32.0",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "zizmorVersion"
+    },
+    "@upstash/context7-mcp": {
+      "channel": "latest-stable",
+      "source": "npm",
+      "resolved": "4.5.1",
+      "resolvedAt": "2026-11-09",
+      "templateValue": "context7Version"
+    }
+  },
+  "holds": {},
+  "constraints": {
+    "framework-react-vite": [
+      {
+        "package": "@testing-library/dom",
+        "range": "^10.0.0",
+        "from": "@testing-library/react",
+        "version": "16.3.3",
+        "reason": "@testing-library/react 16.x requires @testing-library/dom ^10.0.0",
+        "derivedAt": "2026-11-09"
+      }
+    ],
+    "styling-tailwind": [
+      {
+        "package": "vite",
+        "range": "^5.2.0 || ^6 || ^7 || ^8",
+        "from": "@tailwindcss/vite",
+        "version": "4.3.5",
+        "reason": "@tailwindcss/vite 4.x requires vite ^5.2.0 || ^6 || ^7 || ^8",
+        "derivedAt": "2026-11-09"
+      }
+    ],
+    "testing-vitest": [
+      {
+        "package": "@types/node",
+        "range": "^22.0.0 || >=24.0.0",
+        "from": "vitest",
+        "version": "5.1.0",
+        "reason": "vitest 5.x requires @types/node ^22.0.0 || >=24.0.0",
+        "derivedAt": "2026-09-24"
+      },
+      {
+        "package": "jsdom",
+        "range": "*",
+        "from": "vitest",
+        "version": "5.1.0",
+        "reason": "vitest 5.x requires jsdom *",
+        "derivedAt": "2026-11-09"
+      },
+      {
+        "package": "vite",
+        "range": "^6.4.0 || ^7.0.0 || ^8.0.0",
+        "from": "vitest",
+        "version": "5.1.0",
+        "reason": "vitest 5.x requires vite ^6.4.0 || ^7.0.0 || ^8.0.0",
+        "derivedAt": "2026-11-09"
+      }
+    ]
+  }
+}

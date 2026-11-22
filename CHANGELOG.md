@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/), with the usual caveat that anything before 1.0 may change.
+
+## [Unreleased]
+
+### Added
+
+- First public release of the engine.
+- `canon create`: a project from a recipe, a list of modules or an interactive board, applied on top of the official scaffolder.
+- `canon why`, `status`, `outdated`, `doctor` and `update` for a project created by canon.
+- `canon catalog`: guided editing of a catalog.
+- `canon matrix`: a project per module and known pair, with `verify`, with evidence stored per case.
+- `canon refresh` (with `--verify`) and `canon hold`: versions declared by channel and re-resolved against their sources.
+- `--catalog <folder>` and `CANON_CATALOG` to read a catalog from anywhere; `canon help <command>` for the usage of one command.
+- `examples/catalog`: a small catalog that works, with twelve modules and three recipes.
+- Documentation: architecture, the catalog format and the command reference.

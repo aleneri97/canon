@@ -1,0 +1,9 @@
+{
+  "id": "default",
+  "name": "Web and API",
+  "description": "A React web app and its Express API in one monorepo, with shared contracts. A starting point: replace the modules with your own.",
+  "status": "trial",
+  "topology": "monorepo",
+  "modules": ["core-quality", "agent-workflow", "framework-react-vite", "styling-tailwind", "framework-express"],
+  "asks": ["projectName", "locale"]
+}

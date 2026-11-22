@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build:contracts": "{{packageManager}} --filter './packages/*' run build",
+    "typecheck": "{{packageManager}} run build:contracts && {{packageManager}} -r run typecheck",
+    "test": "{{packageManager}} run build:contracts && {{packageManager}} -r run test",
+    "dev": "{{packageManager}} run build:contracts && {{packageManager}} --filter './apps/api' run --if-present db:up && {{packageManager}} run dev:apps",
+    "dev:apps": "{{packageManager}} --parallel --filter './apps/web' --filter './apps/api' --filter './packages/contracts' run dev"
+  }
+}

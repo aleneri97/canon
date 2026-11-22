@@ -1,0 +1,10 @@
+{
+  "defaults": { "locale": "en-US" },
+  "categories": [
+    { "id": "framework-api", "title": "API framework", "area": "api", "order": 10, "pivot": true, "preselected": true },
+    { "id": "framework-web", "title": "Web framework", "area": "web", "order": 10, "pivot": true, "preselected": true },
+    { "id": "styling", "title": "Styling", "area": "web", "order": 20, "preselected": true, "requires": ["ui"] },
+    { "id": "agent-rules", "title": "AI agents (vibecoding)", "area": "agents", "order": 10, "preselected": true },
+    { "id": "license", "title": "License", "area": "ops", "order": 50, "preselected": false }
+  ]
+}

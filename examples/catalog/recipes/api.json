@@ -1,0 +1,9 @@
+{
+  "id": "api",
+  "name": "API",
+  "description": "An Express API on Node with the same guards as the web app.",
+  "status": "trial",
+  "topology": "single-app",
+  "modules": ["core-quality", "agent-workflow", "framework-express"],
+  "asks": ["projectName"]
+}

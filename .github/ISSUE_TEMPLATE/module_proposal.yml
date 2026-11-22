@@ -1,0 +1,33 @@
+name: Module for the example catalog
+description: Propose a module to ship in examples/catalog
+labels: [catalog]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The example catalog is small on purpose: it shows how a catalog works, it is not a recommended stack. A module belongs here when it teaches something the others do not, not because it is popular. A module that is only your preference belongs in your own catalog.
+  - type: input
+    id: module
+    attributes:
+      label: Module and category
+      placeholder: styling-tailwind, in the styling category
+    validations:
+      required: true
+  - type: textarea
+    id: teaches
+    attributes:
+      label: What it shows about the catalog format
+      description: Which part of the format it exercises that no module of the example does (slots, a scaffolder, stages, a machine tool, a condition…).
+    validations:
+      required: true
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Before you send a pull request
+      options:
+        - label: It has a `guide.md` that says how to change it and how to verify it
+          required: true
+        - label: "`canon matrix --catalog examples/catalog` passes with it"
+          required: true
+        - label: It names no person, company or private project, and writes no version number by hand
+          required: true

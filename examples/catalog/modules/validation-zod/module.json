@@ -1,0 +1,71 @@
+{
+  "id": "validation-zod",
+  "kind": "addon",
+  "status": "approved",
+  "auto": true,
+  "reason": "Everything that enters the process from outside (environment, requests, files) is validated once, at the edge, so the rest of the code can trust its types",
+  "provides": [],
+  "requires": ["lang:typescript"],
+  "conflicts": [],
+  "packages": ["zod", "@types/node"],
+  "files": [
+    {
+      "path": "package.json",
+      "mode": "merged",
+      "assemble": "json",
+      "blocks": [
+        { "name": "package-zod.json", "unless": ["scaffold"] },
+        { "name": "package-zod-express.json", "requires": ["framework:express"] }
+      ]
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "managed",
+      "assemble": "json",
+      "blocks": ["tsconfig-node-types.json"],
+      "unless": ["scaffold"]
+    },
+    {
+      "path": "src/env.ts",
+      "mode": "seeded",
+      "assemble": "lines",
+      "blocks": [
+        { "name": "env-node.txt", "unless": ["scaffold", "framework:express"] },
+        { "name": "env-express.txt", "requires": ["framework:express"] }
+      ]
+    },
+    {
+      "path": "src/env.test.ts",
+      "template": "env-test.tpl",
+      "mode": "seeded",
+      "unless": ["scaffold", "framework:express"]
+    },
+    { "path": "src/env.spec.ts", "template": "env-spec.tpl", "mode": "seeded", "requires": ["framework:express"] },
+    {
+      "path": "src/index.ts",
+      "mode": "seeded",
+      "assemble": "lines",
+      "blocks": [{ "name": "index-env.txt", "unless": ["scaffold", "framework:express"] }],
+      "unless": ["scaffold", "framework:express"]
+    }
+  ],
+  "reviewedAt": "2026-09-24",
+  "reviewEvery": "6 months",
+  "watch": [
+    "with a scaffold it generates nothing unless the framework asks for it: the scaffolded web app reads no environment",
+    "src/env.ts is re-exported from src/index.ts so Knip sees it used; the entry file's exports are never reported",
+    "TypeScript 6 and later no longer load every @types package on their own: tsconfig names node in types",
+    "@types/node follows the Node channel's major: it lives here because env.ts reads process.env",
+    "z.prettifyError is Zod 4 API",
+    "Express has no scaffold, so it inherits the Node-only `package-zod.json` (Zod and `@types/node`) and the strict tsconfig, and takes its own env block (`env-express.txt`, whose comment is about `tsx` and `node dist/main.js`) instead of the Node placeholder; its `src/index.ts` and `src/env.test.ts` are left out",
+    "the API's `PORT` defaults to 3001, not the 3000 that tutorials use: web dev servers commonly take 3000, so a monorepo's `pnpm dev`, or a web and an API run together, left the API unreachable. It is the one place the API's port is set"
+  ],
+  "history": [
+    {
+      "to": "approved",
+      "at": "2026-11-21",
+      "by": "canon",
+      "reason": "shipped in the example catalog; run canon matrix on your machine before you approve it"
+    }
+  ]
+}

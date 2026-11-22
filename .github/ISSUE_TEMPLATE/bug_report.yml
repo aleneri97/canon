@@ -1,0 +1,39 @@
+name: Bug report
+description: Something canon does is wrong or fails
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got. Paste the error code and message.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce it
+      description: The exact command, and the catalog you used (the example catalog or your own; if your own, the module involved).
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: canon version and commit
+      description: "`canon help` prints the version; `git rev-parse --short HEAD` the commit."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Node, pnpm and operating system
+      placeholder: Node 24.1, pnpm 11.6, macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: For a failed `canon matrix` case, the `.log` files it names. Remove tokens and personal paths first.
+      render: shell

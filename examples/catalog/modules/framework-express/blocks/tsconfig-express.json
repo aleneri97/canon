@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2025",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["ES2025"],
+    "noEmit": null,
+    "allowImportingTsExtensions": null,
+    "rootDir": ".",
+    "outDir": "./dist",
+    "incremental": true,
+    "types": ["vitest/globals", "node"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

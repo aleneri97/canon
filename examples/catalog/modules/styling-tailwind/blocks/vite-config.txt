@@ -1,0 +1,4 @@
+// canon:fill imports
+import tailwindcss from '@tailwindcss/vite';
+// canon:fill plugins
+tailwindcss(),

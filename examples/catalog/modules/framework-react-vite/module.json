@@ -1,0 +1,60 @@
+{
+  "id": "framework-react-vite",
+  "kind": "foundation",
+  "status": "trial",
+  "category": "framework-web",
+  "label": "React + Vite",
+  "bestFor": "SPA with the largest library ecosystem, no SSR",
+  "reason": "A single-page React app with no server, for the largest library ecosystem. The official `create-vite` generates the base, so canon only adds its layer on top and never maintains a React template",
+  "provides": ["framework:react", "spa", "ui"],
+  "requires": ["lang:typescript"],
+  "conflicts": [],
+  "packages": ["create-vite", "jsdom", "@testing-library/react", "@testing-library/dom"],
+  "scaffold": {
+    "run": [
+      "{{packageManager}}",
+      "dlx",
+      "create-vite@{{createViteVersion}}",
+      "{{appName}}",
+      "--template",
+      "react-ts",
+      "--no-interactive",
+      "--no-immediate"
+    ]
+  },
+  "remove": [
+    { "path": ".oxlintrc.json" },
+    { "path": "src/App.css" },
+    { "path": "src/assets" },
+    { "path": "public/icons.svg" }
+  ],
+  "files": [
+    { "path": "package.json", "mode": "merged", "assemble": "json", "blocks": ["package-react.json"] },
+    { "path": "biome.json", "mode": "managed", "assemble": "json", "blocks": ["biome-react.json"] },
+    { "path": "tsconfig.app.json", "mode": "managed", "assemble": "json", "blocks": ["tsconfig-app.json"] },
+    { "path": "tsconfig.node.json", "mode": "managed", "assemble": "json", "blocks": ["tsconfig-node.json"] },
+    { "path": "vite.config.ts", "template": "vite-config.tpl", "mode": "seeded" },
+    { "path": "vitest.config.ts", "template": "vitest-config.tpl", "mode": "managed" },
+    { "path": "src/main.tsx", "template": "main.tpl", "mode": "seeded" },
+    { "path": "src/providers.tsx", "template": "providers.tpl", "mode": "seeded" },
+    { "path": "src/providers.spec.tsx", "template": "providers-spec.tpl", "mode": "seeded" },
+    { "path": "src/App.tsx", "template": "app.tpl", "mode": "seeded" },
+    { "path": "src/App.spec.tsx", "template": "app-spec.tpl", "mode": "seeded" },
+    { "path": "src/index.css", "template": "index-css.tpl", "mode": "seeded" }
+  ],
+  "reviewedAt": "2026-10-06",
+  "reviewEvery": "6 months",
+  "watch": [
+    "`create-vite` starts in interactive mode when it runs in a terminal (it offers to install and start the dev server), so the command passes `--no-interactive --no-immediate`; checked with the input closed, not yet through a real terminal",
+    "the scaffold writes oxlint and its config; canon uses Biome, so both are removed. It also writes a demo page with stylesheets and five images, replaced by a seeded `App.tsx` and an `index.css` with one rule",
+    "`tsconfig.json` is `files: []` plus references, so a root `tsc --noEmit` checks nothing: `typecheck` is `tsc -b`. canon's strict flags go in the root file and `tsconfig.app.json` and `tsconfig.node.json` extend it",
+    "TypeScript is the scaffold's (`~6.0.2`): core-quality's dev-dependencies block is `keepExisting`, so what the scaffolder pinned wins. The scaffold also typechecks and builds on canon's 7.0.2, so moving to it is a decision, not a necessity. Vite, React and `@vitejs/plugin-react` are the scaffold's too, so `versions.json` carries no entry for them",
+    "`vite.config.ts` and `src/main.tsx` are skeletons with slots (`imports`, `plugins`, `options` and `imports`, `setup`): other modules fill them with `assemble: \"slots\"` blocks, because the engine cannot merge TypeScript",
+    "Vitest runs in jsdom with Testing Library and the globals, through `vitest.config.ts`, which merges `vite.config.ts`. `testing-vitest` generates nothing here: a foundation that ships no runner carries its own (as Express does)",
+    "`public` is out of Biome: the scaffold's favicon is an SVG without a title, which the accessibility rule rejects, and it is an asset, not code",
+    "declares `app: \"web\"`, so a monorepo can hold it",
+    "`src/providers.tsx` is a skeleton with a list of provider components (`imports`, `providers` slots) that `main.tsx` wraps around `App`: a library that needs a provider (the router, TanStack Query, the toaster) adds a component file and one line to the list, so nothing has to open and close JSX tags across modules. The first in the list is the outermost; the order inside a slot is by kind and module id, never the recipe's"
+  ],
+  "history": [{ "to": "trial", "at": "2026-11-21", "by": "canon", "reason": "shipped in the example catalog" }],
+  "app": "web"
+}

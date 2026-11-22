@@ -1,0 +1,35 @@
+{
+  "id": "license-mit",
+  "kind": "addon",
+  "status": "trial",
+  "category": "license",
+  "label": "MIT",
+  "bestFor": "Anyone can use it, even in closed products",
+  "order": 60,
+  "reason": "The shortest permissive license: anyone may use, copy, change and sell the software, even inside closed products, as long as the copyright and license notice stay. No patent grant and no obligation to share changes",
+  "provides": ["license", "license:mit"],
+  "requires": [],
+  "conflicts": ["license:private", "license:agpl-3-0", "license:gpl-3-0", "license:mpl-2-0", "license:apache-2-0"],
+  "files": [
+    {
+      "path": "LICENSE",
+      "template": "license.tpl",
+      "mode": "managed",
+      "at": "root",
+      "source": {
+        "repo": "https://github.com/github/choosealicense.com",
+        "path": "_licenses/mit.txt",
+        "ref": "b054bc8eb90dce1c4293d8617b4f54ce37bc8515",
+        "license": "MIT"
+      }
+    },
+    { "path": "package.json", "mode": "merged", "assemble": "json", "at": "root", "blocks": ["package-license.json"] }
+  ],
+  "watch": [
+    "the text is a copy of github/choosealicense.com _licenses/mit.txt at b054bc8, without its front matter; license texts do not change, so there is nothing to refresh",
+    "only the root package.json gets the `license` field; the apps of a monorepo stay private"
+  ],
+  "reviewedAt": "2026-11-03",
+  "reviewEvery": "12 months",
+  "history": [{ "to": "trial", "at": "2026-11-21", "by": "canon", "reason": "shipped in the example catalog" }]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "styling-tailwind",
+  "kind": "addon",
+  "status": "approved",
+  "category": "styling",
+  "label": "Tailwind",
+  "reason": "Default styling: utilities in the markup, with no separate CSS convention to decide",
+  "recommended": true,
+  "provides": ["tailwind"],
+  "requires": ["ui"],
+  "conflicts": [],
+  "files": [
+    {
+      "path": "biome.json",
+      "mode": "managed",
+      "assemble": "json",
+      "blocks": ["biome-tailwind.json"],
+      "requires": ["framework:react"]
+    },
+    {
+      "path": "package.json",
+      "mode": "merged",
+      "assemble": "json",
+      "blocks": ["package-react.json"],
+      "requires": ["spa"]
+    },
+    {
+      "path": "vite.config.ts",
+      "mode": "seeded",
+      "assemble": "slots",
+      "blocks": ["vite-config.txt"],
+      "requires": ["spa"]
+    },
+    {
+      "path": "src/main.tsx",
+      "mode": "seeded",
+      "assemble": "slots",
+      "blocks": ["main-imports.txt"],
+      "requires": ["spa"]
+    },
+    { "path": "src/tailwind.css", "template": "tailwind-css.tpl", "mode": "seeded", "requires": ["spa"] },
+    { "path": "docs/canon-draft-styling-tailwind.md", "template": "note.tpl", "mode": "seeded", "unless": ["spa"] }
+  ],
+  "reviewedAt": "2026-09-19",
+  "reviewEvery": "6 months",
+  "watch": [
+    "Configured for React + Vite; with any other framework it still leaves a note in docs/",
+    "Tailwind's version is versions.json's (`tailwindcss` and `@tailwindcss/vite` share a version, one entry each)",
+    "with React + Vite Tailwind is the `@tailwindcss/vite` plugin, filled into `vite.config.ts` through its `plugins` slot, and `src/tailwind.css` (`@import \"tailwindcss\"`) imported from `main.tsx` through its `imports` slot; `index.css` stays the framework's.",
+    "it provides `tailwind` so modules that need it are not offered with another styling option; with a Vite project it turns on Biome's `css.parser.tailwindDirectives`, without which `@theme`, `@apply` and `@custom-variant` are parse errors"
+  ],
+  "history": [
+    {
+      "to": "approved",
+      "at": "2026-11-21",
+      "by": "canon",
+      "reason": "shipped in the example catalog; run canon matrix on your machine before you approve it"
+    }
+  ],
+  "variants": { "framework:react": "tailwindcss" },
+  "alsoInstalls": { "@tailwindcss/vite": "{{tailwindcssViteVersion}}" }
+}

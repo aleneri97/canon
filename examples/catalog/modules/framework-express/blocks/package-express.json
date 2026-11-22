@@ -1,0 +1,21 @@
+{
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "dev": "tsx watch src/main.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "express": "{{expressVersion}}"
+  },
+  "devDependencies": {
+    "@types/express": "{{typesExpressVersion}}",
+    "@types/node": "{{typesNodeVersion}}",
+    "tsx": "{{tsxVersion}}",
+    "typescript": "{{typescriptVersion}}",
+    "vitest": "{{vitestVersion}}"
+  }
+}

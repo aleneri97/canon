@@ -1,0 +1,18 @@
+{
+  "packageManager": "{{packageManager}}@{{packageManagerVersion}}",
+  "engines": {
+    "node": ">={{nodeVersion}}"
+  },
+  "scripts": {
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "knip": "knip",
+    "secrets": "gitleaks git --redact --no-banner",
+    "verify": "{{packageManager}} run check && {{packageManager}} run typecheck && {{packageManager}} run knip && {{packageManager}} run test",
+    "prepare": "lefthook install"
+  },
+  "knip": {
+    "ignore": [".canon/**"],
+    "ignoreBinaries": ["gitleaks"]
+  }
+}

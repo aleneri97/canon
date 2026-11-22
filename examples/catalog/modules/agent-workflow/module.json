@@ -1,0 +1,61 @@
+{
+  "id": "agent-workflow",
+  "kind": "foundation",
+  "status": "approved",
+  "category": "agent-rules",
+  "label": "AGENTS.md · MCP · skills",
+  "bestFor": "Everything for vibecoding: agent rules, MCP servers and skills. Turned on or off as a whole",
+  "reason": "Everything a project needs to work with AI agents lives in one module, so the only decision is whether the project is built with agents or not, not which of its pieces to take",
+  "recommended": true,
+  "provides": ["agent-rules"],
+  "requires": [],
+  "conflicts": [],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "mode": "managed",
+      "blocks": [
+        "project.md",
+        "precedence.md",
+        "sessions.md",
+        "before-starting.md",
+        "surgical-changes.md",
+        "hygiene.md",
+        "documentation.md",
+        "reporting.md",
+        "before-finishing.md",
+        "launch.md"
+      ],
+      "at": "root"
+    },
+    { "path": "CLAUDE.md", "template": "claude.tpl", "mode": "managed", "at": "root" },
+    { "path": ".mcp.json", "mode": "managed", "assemble": "json", "blocks": ["context7.json"], "at": "root" },
+    {
+      "path": "docs/launch-review.md",
+      "mode": "seeded",
+      "assemble": "markdown",
+      "at": "root",
+      "blocks": ["launch-header.md", "launch-legal.md", "launch-security.md"]
+    },
+    {
+      "path": ".claude/skills/launch-review/SKILL.md",
+      "template": "skills/launch-review.tpl",
+      "mode": "managed",
+      "at": "root"
+    }
+  ],
+  "reviewedAt": "2026-11-20",
+  "reviewEvery": "3 months",
+  "watch": [
+    "the documentation block says diagrams are Mermaid in the Markdown; GitHub renders it, but a docs site needs its own Mermaid plugin",
+    "context7: the API key is optional and goes in CONTEXT7_API_KEY, never in .mcp.json"
+  ],
+  "history": [
+    {
+      "to": "approved",
+      "at": "2026-11-21",
+      "by": "canon",
+      "reason": "shipped in the example catalog; run canon matrix on your machine before you approve it"
+    }
+  ]
+}

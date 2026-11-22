@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "@biomejs/biome": "{{biomeVersion}}",
+    "knip": "{{knipVersion}}",
+    "lefthook": "{{lefthookVersion}}",
+    "typescript": "{{typescriptVersion}}"
+  }
+}

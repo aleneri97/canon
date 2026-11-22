@@ -1,0 +1,39 @@
+{
+  "id": "testing-vitest",
+  "kind": "addon",
+  "status": "approved",
+  "auto": true,
+  "reason": "The same runner in every project: it reads TypeScript without a build step, so unit tests never change syntax between projects",
+  "provides": [],
+  "requires": ["lang:typescript"],
+  "conflicts": [],
+  "packages": ["vitest"],
+  "files": [
+    {
+      "path": "package.json",
+      "mode": "merged",
+      "assemble": "json",
+      "blocks": [{ "name": "package-vitest.json", "unless": ["scaffold"] }]
+    },
+    {
+      "path": "src/index.test.ts",
+      "template": "index-test.tpl",
+      "mode": "seeded",
+      "unless": ["scaffold", "framework:express"]
+    }
+  ],
+  "reviewedAt": "2026-09-24",
+  "reviewEvery": "6 months",
+  "watch": [
+    "with a scaffold it generates nothing: the foundation carries its own runner and test script (framework-react-vite does)",
+    "Vitest 5 needs Node 22.12 or later, and the Node channel is above that"
+  ],
+  "history": [
+    {
+      "to": "approved",
+      "at": "2026-11-21",
+      "by": "canon",
+      "reason": "shipped in the example catalog; run canon matrix on your machine before you approve it"
+    }
+  ]
+}

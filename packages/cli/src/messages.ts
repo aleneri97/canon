@@ -750,7 +750,7 @@ export const messages = {
 
   menu: {
     kinds: {
-      default: { label: 'Default', hint: 'web + API monorepo with shared contracts and the docs hub, no questions' },
+      default: { label: 'Default', hint: 'web + API monorepo with shared contracts, no questions' },
       webapp: { label: 'WebApp', hint: 'a web app with your recommended picks' },
       api: { label: 'API' },
       fullstack: { label: 'WebApp + WebAPI', hint: 'the Default, with every choice on a board' },

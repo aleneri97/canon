@@ -2,6 +2,8 @@
 
 A command-line tool that creates projects from a catalog of your own conventions, so the next project is born already knowing what the last one taught you.
 
+![canon creates a project from a catalog and its checks pass](docs/assets/canon-demo.gif)
+
 You learn something in a project: a rule your AI agents need, a stricter compiler flag, a guardrail that would have saved you a bug. Usually that stays in the project where it happened. canon gives it a place to live:
 
 ```
@@ -23,15 +25,14 @@ canon does not own any framework's scaffold. The official CLI generates it (`cre
 
 ## Try it
 
-Requires Node 22.18 or later, plus `git` and `pnpm`.
+Requires Node 22.18 or later, plus `git` and `pnpm`. [Gitleaks](https://github.com/gitleaks/gitleaks#installing) is optional: with it, every commit is scanned for secrets; without it, the hook warns and the commit goes on.
 
 ```bash
-npm install -g canon-cli
-canon init my-catalog      # copies the example catalog, to make it yours
-canon create my-app --catalog my-catalog --recipe webapp
+npx canon-cli init my-catalog      # copies the example catalog, to make it yours
+npx canon-cli create my-app --catalog my-catalog --recipe webapp
 ```
 
-Without installing, write `npx canon-cli` where it says `canon`.
+Without `--recipe`, `create` opens a board to choose from. To install it, run `npm install -g canon-cli`: the command is then `canon`, as in the rest of this page.
 
 That creates a React app with Vite and Tailwind in `my-app`, on top of what `create-vite` writes: Biome, strict TypeScript, Lefthook, Knip, a CI workflow, `AGENTS.md` for your coding agents, and a `verify` script that runs them all.
 
@@ -52,7 +53,7 @@ mkdir -p sandbox && cd sandbox
 node ../packages/cli/src/canon.ts create my-app --catalog ../examples/catalog --recipe webapp
 ```
 
-Other recipes of the example are `api` (Express) and `default` (both, as a monorepo). Without `--recipe`, in a terminal, `create` opens a board to pick from.
+Other recipes of the example are `api` (Express) and `default` (both, as a monorepo).
 
 In a clone, `canon` stands for `node packages/cli/src/canon.ts`.
 

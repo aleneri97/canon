@@ -4,6 +4,15 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+
+- The README starts with `npx canon-cli`, so canon can be tried without installing it, and lists Gitleaks as optional.
+
+### Fixed
+
+- In the example catalog, the pre-commit hook no longer fails when Gitleaks is not installed: it warns and lets the commit through. Before, the first commit of a new project failed on a machine without it.
+- The `create` menu no longer says that WebApp is Angular: the framework is the one your catalog recommends.
+
 ## [0.2.1] - 2026-12-21
 
 ### Changed

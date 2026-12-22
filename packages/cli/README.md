@@ -4,18 +4,19 @@
 
 A catalog is a folder of modules, recipes and versions that you own. canon does not own any framework's scaffold: the official CLI generates it (`create-vite`, `nest new`), and canon adds the layer on top: configuration, scripts, hooks, CI, documentation, agent rules and versions.
 
+![canon creates a project from a catalog and its checks pass](https://raw.githubusercontent.com/aleneri97/canon/main/docs/assets/canon-demo.gif)
+
 ## Start
 
-Requires Node 22.18 or later, `git` and `pnpm`. canon also checks the machine tools your catalog expects before it writes anything.
+Requires Node 22.18 or later, `git` and `pnpm`. [Gitleaks](https://github.com/gitleaks/gitleaks#installing) is optional: with it, every commit is scanned for secrets; without it, the hook warns and the commit goes on.
 
 ```bash
-npm install -g canon-cli
-canon init my-catalog
-canon create my-app --catalog my-catalog --recipe webapp
+npx canon-cli init my-catalog
+npx canon-cli create my-app --catalog my-catalog --recipe webapp
 cd my-app && pnpm run verify
 ```
 
-Without installing, write `npx canon-cli` where it says `canon`.
+Without `--recipe`, `create` opens a board to choose from. To install it, run `npm install -g canon-cli`: the command is then `canon`.
 
 `init` copies a small example catalog. It shows how a catalog works; it is not a recommended stack. The example has three recipes: `webapp` (React with Vite), `api` (Express) and `default` (both, as a monorepo).
 

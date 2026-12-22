@@ -21,6 +21,7 @@ import {
   COMMAND_FLAGS,
   DEFAULT_RECIPE,
   DEFAULT_USAGE_DAYS,
+  ENGINE_INSTALLED,
   ERROR_CODE,
   FLAG,
   FLAG_PREFIX,
@@ -28,6 +29,7 @@ import {
   MATRIX_DEFAULT_JOBS,
 } from './constants.ts';
 import { CanonError, ui } from './core.ts';
+import { initCatalog } from './init.ts';
 import { runLive } from './live-run.ts';
 import { doctor, prepareMachine } from './machine-flow.ts';
 import { parseJobs, runMatrix } from './matrix-run.ts';
@@ -105,7 +107,13 @@ async function createViaMenu(root: string, name: string, dryRun: boolean): Promi
 
 async function main(argv: string[]): Promise<number> {
   const { args, catalog: flag } = takeCatalogFlag(argv.slice(2));
-  const where: CatalogWhere = { flag, env: process.env[CATALOG_ENV], engineRoot: CANON_ROOT, cwd: process.cwd() };
+  const where: CatalogWhere = {
+    flag,
+    env: process.env[CATALOG_ENV],
+    engineRoot: CANON_ROOT,
+    cwd: process.cwd(),
+    installed: ENGINE_INSTALLED,
+  };
   const catalogRoot = (): string => catalogRootOrFail(where);
   const command = args[0];
   const dryRun = args.includes(FLAG.dryRun);
@@ -146,6 +154,10 @@ async function main(argv: string[]): Promise<number> {
       help(where);
       return 1;
     }
+
+    case COMMAND.init:
+      initCatalog(process.cwd(), args[1]);
+      return 0;
 
     case COMMAND.create: {
       const name = args[1];

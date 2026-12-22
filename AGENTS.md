@@ -47,9 +47,10 @@ node packages/cli/src/canon.ts create demo --catalog examples/catalog
 pnpm run test:engine
 pnpm run typecheck
 pnpm exec biome ci .
+pnpm run test:package
 ```
 
-Requires Node 22.18 or later. **No dependencies and no build step**, on purpose: the CLI runs with nothing installed. The only packages in `package.json` are development tools: `typescript` and `@types/node` for `pnpm run typecheck` (nothing is emitted) and Biome, pinned to the version `biome.json` names. Do not add dependencies unless asked: each one is a long-term maintenance decision.
+Requires Node 22.18 or later. **No dependencies, and no build step to develop**, on purpose: a clone runs from its sources with nothing installed. Only the npm package (`canon-cli`) is compiled, by `packages/cli/scripts/build-package.ts` when it is packed, because Node does not run TypeScript under `node_modules`. The only packages in `package.json` are development tools: `typescript` and `@types/node` for `pnpm run typecheck` (nothing is emitted) and Biome, pinned to the version `biome.json` names. Do not add dependencies unless asked: each one is a long-term maintenance decision.
 
 ## When writing code
 
@@ -63,7 +64,7 @@ Requires Node 22.18 or later. **No dependencies and no build step**, on purpose:
 
 ## When finishing a change
 
-1. `pnpm run test:engine`, `pnpm run typecheck` and `pnpm exec biome ci .`.
+1. `pnpm run test:engine`, `pnpm run typecheck` and `pnpm exec biome ci .`. If you changed how the engine finds its files or what the package ships, `pnpm run test:package` too.
 2. Try it by hand: `cd sandbox && node ../packages/cli/src/canon.ts create demo --catalog ../examples/catalog`.
 3. If you changed a contract (the catalog format, a command or an option), update `docs/` and `README.md` in the same change. `docs/commands.md` has a test that keeps it in step with the help.
 

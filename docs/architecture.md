@@ -91,7 +91,7 @@ A module starts as `trial`. It becomes `approved` after a real `canon create` wi
 
 ## Guarantees of the engine
 
-- **No dependencies and no build step.** The engine runs with Node 22.18 or later, which runs TypeScript directly. The only packages in `package.json` are development tools: the type checker and Biome.
+- **No dependencies, and no build step to develop.** A clone runs with Node 22.18 or later, which runs TypeScript directly. The npm package is the one place it is compiled, because Node does not run TypeScript under `node_modules`; it also carries the sources, which `canon matrix` reads to fingerprint the engine, and the example catalog. The only packages in `package.json` are development tools: the type checker and Biome.
 - **One door to the disk.** Nothing writes outside `engine.ts`.
 - **Paths from a module cannot escape the project.** Every path that comes from a catalog goes through `safeJoin`.
 - **What a command can see is limited.** Every program canon runs (scaffolders, installs, tests) gets an allow-listed environment: a token exported in your shell for something else does not reach the install scripts of hundreds of packages. To pass another variable, name it in `CANON_PASS_ENV`.

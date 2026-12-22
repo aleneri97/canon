@@ -1,12 +1,12 @@
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { capabilitiesFor, loadCatalog, universalCapabilities, withAutoModules } from './catalog.ts';
 import { baseAnswers } from './commands.ts';
 import {
-  CANON_ROOT,
   DEFAULT_RECIPE,
   ENGINE_DIR,
+  ENGINE_SOURCES,
   ERROR_CODE,
   FILE,
   FINGERPRINT_INPUTS,
@@ -51,7 +51,7 @@ export type MatrixOptions = {
 export type MatrixRun = { cases: MatrixCase[]; results: Record<string, CaseResult>; runDir: string };
 
 // The engine running now creates every case, whichever catalog it reads.
-const CANON_BIN = fileURLToPath(new URL('./canon.ts', import.meta.url));
+const CANON_BIN = fileURLToPath(new URL(`./canon${extname(import.meta.url)}`, import.meta.url));
 
 export function parseJobs(text: string): number {
   const jobs = Number(text);
@@ -182,7 +182,7 @@ const carriesEngine = (canonRoot: string): boolean => existsSync(join(canonRoot,
 
 // The fingerprint every case has today, computed once for the catalog as it is on disk.
 export function currentFingerprints(canonRoot: string, cases: MatrixCase[]): Map<string, string> {
-  const engine = engineDigest(carriesEngine(canonRoot) ? canonRoot : CANON_ROOT);
+  const engine = engineDigest(carriesEngine(canonRoot) ? join(canonRoot, ENGINE_DIR) : ENGINE_SOURCES);
   const fingerprint = fingerprinter(loadModules(canonRoot), loadVersions(canonRoot), engine);
   return new Map(cases.map((entry) => [entry.id, fingerprint(entry)]));
 }
@@ -194,7 +194,7 @@ function fingerprintsAt(canonRoot: string, commit: string, cases: MatrixCase[]):
   if (!carriesEngine(canonRoot)) return new Map();
   return (
     atRevision(canonRoot, commit, FINGERPRINT_INPUTS, (tree) => {
-      const fingerprint = fingerprinter(loadModules(tree), loadVersions(tree), engineDigest(tree));
+      const fingerprint = fingerprinter(loadModules(tree), loadVersions(tree), engineDigest(join(tree, ENGINE_DIR)));
       return new Map(
         cases.flatMap((entry): [string, string][] => {
           try {

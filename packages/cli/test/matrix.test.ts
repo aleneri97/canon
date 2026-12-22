@@ -737,6 +737,7 @@ test('a fingerprint ignores what only agents read and what only describes a modu
 
 test('the engine digest counts what create runs, declaration by declaration', () => {
   const root = mkdtempSync(join(tmpdir(), 'canon-engine-'));
+  const sources = join(root, 'packages', 'cli', 'src');
   const src = (name: string, text: string): void => writeIn(root, `packages/cli/src/${name}`, text);
   src(
     'commands.ts',
@@ -791,7 +792,7 @@ test('the engine digest counts what create runs, declaration by declaration', ()
   );
   src('catalog-command.ts', "import { helper } from './shared.ts';\nexport const catalog = helper;\n");
 
-  assert.deepEqual([...engineParts(root).keys()].sort(), [
+  assert.deepEqual([...engineParts(sources).keys()].sort(), [
     'commands.ts:',
     'commands.ts:assertProjectName',
     'commands.ts:createFromSelection',
@@ -809,8 +810,8 @@ test('the engine digest counts what create runs, declaration by declaration', ()
     'spread.ts:',
     'spread.ts:spread',
   ]);
-  const first = engineDigest(root);
-  const unchanged = (why: string): void => assert.equal(engineDigest(root), first, why);
+  const first = engineDigest(sources);
+  const unchanged = (why: string): void => assert.equal(engineDigest(sources), first, why);
 
   src('catalog-command.ts', "export const catalog = 'a command create never runs';\n");
   unchanged('a file create never reaches');
@@ -838,16 +839,16 @@ test('the engine digest counts what create runs, declaration by declaration', ()
   unchanged('a function of another command');
 
   src('shared.ts', readFileSync(join(root, 'packages/cli/src/shared.ts'), 'utf8').replace('local = 1', 'local = 2'));
-  assert.notEqual(engineDigest(root), first, 'a local a used function reads');
-  const second = engineDigest(root);
+  assert.notEqual(engineDigest(sources), first, 'a local a used function reads');
+  const second = engineDigest(sources);
   src('messages.ts', readFileSync(join(root, 'packages/cli/src/messages.ts'), 'utf8').replace("'Created'", "'Done'"));
-  assert.notEqual(engineDigest(root), second, 'a message create prints');
-  const third = engineDigest(root);
+  assert.notEqual(engineDigest(sources), second, 'a message create prints');
+  const third = engineDigest(sources);
   src(
     'shared.ts',
     readFileSync(join(root, 'packages/cli/src/shared.ts'), 'utf8').replace("'.canon.json'", "'.canon.yaml'"),
   );
-  assert.notEqual(engineDigest(root), third, 'the key of an object create reads');
+  assert.notEqual(engineDigest(sources), third, 'the key of an object create reads');
 });
 
 test('--changed keeps evidence whose case is built the same as at the commit it ran, whatever its stored fingerprint', () => {

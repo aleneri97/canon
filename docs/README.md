@@ -8,7 +8,7 @@
 | [Versions](guides/versions.md) | How to change the version canon installs: channels, holds and the tools it pins |
 | [ADR 0001](adr/0001-what-canon-owns.md) | Why canon owns the layer on top of a scaffolder and nothing else |
 
-New here? Create a project with the example catalog, then open the module it used:
+New here? With the package installed (`npm install -g canon-cli`), `canon init my-catalog` gives you the example catalog. In a clone, create a project with it, then open the module it used:
 
 ```bash
 mkdir -p sandbox && cd sandbox

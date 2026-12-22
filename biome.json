@@ -1,7 +1,15 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.5.5/schema.json",
   "files": {
-    "includes": ["**", "!**/sandbox", "!**/modules/**/files", "!**/matrix-results.json", "!**/live-results.json"]
+    "includes": [
+      "**",
+      "!**/sandbox",
+      "!**/dist",
+      "!packages/cli/catalog",
+      "!**/modules/**/files",
+      "!**/matrix-results.json",
+      "!**/live-results.json"
+    ]
   },
   "formatter": {
     "enabled": true,

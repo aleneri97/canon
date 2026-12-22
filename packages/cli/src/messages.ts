@@ -24,6 +24,17 @@ const mustBe =
     `${subject} must be ${shape}`;
 
 export const messages = {
+  init: {
+    missingFolder: `Name the folder for the catalog: canon ${COMMAND.init} <folder>`,
+    notEmpty: (folder: string): string => `"${folder}" exists and is not an empty folder; nothing was copied`,
+    noCatalog: `No catalog. Run canon ${COMMAND.init} <folder> to start one from the example, then pass ${FLAG.catalog} <folder> or set ${CATALOG_ENV}`,
+    done: (folder: string): string => `Example catalog copied to ${folder}`,
+    next: (folder: string): string[] => [
+      `canon ${COMMAND.create} my-app ${FLAG.catalog} ${folder} ${FLAG.recipe} webapp`,
+      `or set ${CATALOG_ENV} to that folder and drop ${FLAG.catalog}`,
+    ],
+  },
+
   help: {
     tagline: '— lifecycle manager for your conventions',
     catalogPath: (path: string): string => `catalog: ${path}`,
@@ -32,6 +43,7 @@ export const messages = {
       {
         title: 'In a project',
         entries: [
+          [`canon ${COMMAND.init} <folder>`, 'copies the example catalog there, to make it yours'],
           [`canon ${COMMAND.create} <name>`, 'creates a project — in a terminal without --recipe, opens the board'],
           [
             `canon ${COMMAND.create} <name> ${FLAG.modules} a,b,c`,
@@ -115,6 +127,15 @@ export const messages = {
     heading: { usage: 'Usage', options: 'Options', example: 'Example' },
     global: `Every command also takes ${FLAG.catalog} <folder> (or ${CATALOG_ENV}) to read another catalog, and ${FLAG.help} to show this.`,
     commands: {
+      [COMMAND.init]: {
+        summary: 'copies the example catalog into a folder of yours',
+        usage: [`canon ${COMMAND.init} <folder>`],
+        notes: [
+          'The folder is created if it does not exist and has to be empty if it does.',
+          `It always copies the example: ${FLAG.catalog} and ${CATALOG_ENV} do not change what it copies.`,
+        ],
+        example: `canon ${COMMAND.init} my-catalog`,
+      },
       [COMMAND.create]: {
         summary: 'creates a project from a recipe or a list of modules, on top of what the official scaffolder writes',
         usage: [

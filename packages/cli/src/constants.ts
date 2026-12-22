@@ -1,9 +1,26 @@
 import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export type EngineLayout = { root: string; sources: string; exampleCatalog: string; installed: boolean };
+
+// The npm package runs from `dist`, where three levels up is the project that installed it, not canon's.
+export function engineLayout(here: string): EngineLayout {
+  const pkg = resolve(here, '..');
+  const sources = resolve(pkg, 'src');
+  if (basename(here) === 'dist')
+    return { root: pkg, sources, exampleCatalog: resolve(pkg, 'catalog'), installed: true };
+  const root = resolve(pkg, '..', '..');
+  return { root, sources, exampleCatalog: resolve(root, 'examples', 'catalog'), installed: false };
+}
+
+const LAYOUT = engineLayout(dirname(fileURLToPath(import.meta.url)));
+
 // Where the engine lives. Its catalog is usually here too, but `--catalog` or CANON_CATALOG can point elsewhere.
-export const CANON_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+export const CANON_ROOT = LAYOUT.root;
+export const ENGINE_SOURCES = LAYOUT.sources;
+export const EXAMPLE_CATALOG = LAYOUT.exampleCatalog;
+export const ENGINE_INSTALLED = LAYOUT.installed;
 
 export const ENCODING = 'utf8';
 
@@ -22,6 +39,7 @@ export const BLOCK_MARKER = {
 } as const;
 
 export const COMMAND = {
+  init: 'init',
   create: 'create',
   update: 'update',
   why: 'why',
@@ -79,6 +97,7 @@ export type CommandName = (typeof COMMAND)[keyof typeof COMMAND];
 
 // What each command reads: any other flag is a typo, and silently ignoring it can run something else.
 export const COMMAND_FLAGS: Record<CommandName, readonly string[]> = {
+  [COMMAND.init]: [],
   [COMMAND.create]: [FLAG.dryRun, FLAG.recipe, FLAG.modules, FLAG.rigor, FLAG.topology],
   [COMMAND.update]: [FLAG.dryRun],
   [COMMAND.why]: [FLAG.history],
@@ -503,6 +522,8 @@ export const REVISION_MAX_BYTES = 256 * 1024 * 1024;
 // `canon refresh --verify` checks a proposal on a copy of the catalog under here, never on the real one.
 export const REFRESH_VERIFY_DIR = 'sandbox/refresh-verify';
 // Only the catalog: the cases are created by the engine that is running, pointed at the copy.
+// What makes a folder a catalog: `canon init` copies this and nothing a run left behind.
+export const INIT_COPY = ['modules', 'recipes', 'categories.json', 'versions.json', 'matrix.json'] as const;
 export const VERIFY_COPY = ['modules', 'recipes', 'categories.json', 'matrix.json'] as const;
 export const VERIFY_SKIP = ['node_modules', 'sandbox', '.git'] as const;
 export const REASON_LIMIT = 200;

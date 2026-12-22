@@ -1,6 +1,6 @@
 {
-  "name": "@canon/cli",
-  "version": "0.1.1",
+  "name": "canon-cli",
+  "version": "0.2.0",
   "description": "Creates projects from a catalog of your own conventions, on top of the official scaffolders.",
   "license": "MIT",
   "repository": {
@@ -12,10 +12,24 @@
     "url": "https://github.com/aleneri97/canon/issues"
   },
   "homepage": "https://github.com/aleneri97/canon#readme",
-  "private": true,
+  "keywords": [
+    "cli",
+    "scaffold",
+    "project-generator",
+    "conventions",
+    "ai-agents"
+  ],
   "type": "module",
   "bin": {
-    "canon": "./src/canon.ts"
+    "canon": "./dist/canon.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "catalog"
+  ],
+  "scripts": {
+    "prepack": "node scripts/build-package.ts"
   },
   "engines": {
     "node": ">=22.18"

@@ -10,3 +10,7 @@ coverage/
 /examples/catalog/sandbox/
 # Evidence is per machine and per commit: whoever uses the example runs canon matrix
 /examples/catalog/matrix-results.json
+
+# What `npm pack` builds in packages/cli
+/packages/cli/catalog/
+/packages/cli/LICENSE

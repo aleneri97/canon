@@ -8,13 +8,29 @@ Every command reads a catalog: the `modules/`, `recipes/`, `versions.json` and `
 
 1. `--catalog <folder>`, accepted by every command.
 2. The `CANON_CATALOG` environment variable.
-3. A catalog next to the engine, when the engine lives in the same repository as its modules.
+3. A catalog next to the engine, when the engine lives in the same repository as its modules. The npm package has none here: `canon init` makes one to point at.
 
 A relative folder is read from the current directory. A folder with no `modules/` is an error that names it. `canon help` works with no catalog at all.
 
 ```
 canon create my-app --catalog examples/catalog --recipe webapp
 CANON_CATALOG=~/my-catalog canon matrix
+```
+
+## canon init
+
+Copies the example catalog into a folder of yours, so there is something to create from and to edit.
+
+```
+canon init <folder>
+```
+
+The folder is created if it does not exist and has to be empty if it does.
+
+It always copies the example: `--catalog` and `CANON_CATALOG` do not change what it copies.
+
+```
+canon init my-catalog
 ```
 
 ## canon create

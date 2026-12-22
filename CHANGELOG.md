@@ -4,6 +4,21 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- canon is on npm as `canon-cli`: `npm install -g canon-cli`, or `npx canon-cli`. The command is still `canon`.
+- `canon init <folder>` copies the example catalog into a folder of yours. The package carries that catalog.
+
+### Changed
+
+- The package ships compiled JavaScript, because Node does not run TypeScript under `node_modules`. A clone still runs from its sources, with no build step.
+
+### Fixed
+
+- A copy of a catalog that itself sits under `node_modules` is no longer left empty.
+
 ## [0.1.1] - 2026-11-21
 
 ### Fixed
@@ -24,6 +39,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - `examples/catalog`: a small catalog that works, with twelve modules and three recipes.
 - Documentation: architecture, the catalog format and the command reference.
 
-[Unreleased]: https://github.com/aleneri97/canon/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/aleneri97/canon/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/aleneri97/canon/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/aleneri97/canon/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/aleneri97/canon/releases/tag/v0.1.0

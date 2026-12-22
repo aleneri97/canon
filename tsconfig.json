@@ -16,5 +16,5 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true
   },
-  "include": ["packages/cli/src", "packages/cli/test", "tools", "scripts"]
+  "include": ["packages/cli/src", "packages/cli/test", "packages/cli/scripts", "tools", "scripts"]
 }

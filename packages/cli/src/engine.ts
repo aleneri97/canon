@@ -13,7 +13,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import {
   ASSEMBLE,
   BACKUP_SUFFIX,
@@ -287,7 +287,8 @@ export function copyCatalog(from: string, to: string, entries: readonly string[]
     if (!existsSync(source)) continue;
     cpSync(source, safeJoin(to, entry), {
       recursive: true,
-      filter: (path) => !skip.some((name) => path.split(sep).includes(name)),
+      // Only inside what is copied: the source itself may live under `node_modules`.
+      filter: (path) => !skip.some((name) => relative(from, path).split(sep).includes(name)),
     });
   }
 }

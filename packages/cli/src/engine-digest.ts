@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ENCODING, ENGINE_DIR, ENGINE_ENTRIES } from './constants.ts';
+import { ENCODING, ENGINE_ENTRIES } from './constants.ts';
 import { hashContent } from './core.ts';
 
 // The engine digest counts what `create` runs, declaration by declaration: an added constant, message or function
@@ -97,8 +97,7 @@ function wantedBy(text: string, name: string): Set<string> {
 }
 
 // Every declaration `create` reaches, as `file:name` or `file:name.key`, with its source text.
-export function engineParts(canonRoot: string): Map<string, string> {
-  const dir = join(canonRoot, ENGINE_DIR);
+export function engineParts(dir: string): Map<string, string> {
   const sources = new Map<string, Source | undefined>();
   const sourceOf = (file: string): Source | undefined => {
     if (!sources.has(file)) {
@@ -154,8 +153,8 @@ export function engineParts(canonRoot: string): Map<string, string> {
 }
 
 // The code that turns modules into a project: a change to what `create` runs can change any case.
-export function engineDigest(canonRoot: string): string {
-  const parts = engineParts(canonRoot);
+export function engineDigest(dir: string): string {
+  const parts = engineParts(dir);
   return hashContent(
     [...parts.keys()]
       .sort()

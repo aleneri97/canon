@@ -15,7 +15,13 @@ export function takeCatalogFlag(args: string[]): { args: string[]; catalog?: str
   return { args: [...args.slice(0, index), ...args.slice(index + 2)], catalog: value };
 }
 
-export type CatalogWhere = { flag?: string | undefined; env?: string | undefined; engineRoot: string; cwd: string };
+export type CatalogWhere = {
+  flag?: string | undefined;
+  env?: string | undefined;
+  engineRoot: string;
+  cwd: string;
+  installed?: boolean;
+};
 
 // The flag wins over the environment, and both over a catalog living next to the engine. Nothing found is an error
 // only when a command needs the catalog: `help` must work in a fresh clone.
@@ -27,8 +33,10 @@ export function findCatalogRoot({ flag, env, engineRoot, cwd }: CatalogWhere): s
 
 export function catalogRootOrFail(where: CatalogWhere): string {
   const root = findCatalogRoot(where);
-  if (root === undefined)
-    throw new CanonError(ERROR_CODE.CATALOG_MISSING, messages.modules.noCatalog(where.engineRoot));
+  if (root === undefined) {
+    const reason = where.installed ? messages.init.noCatalog : messages.modules.noCatalog(where.engineRoot);
+    throw new CanonError(ERROR_CODE.CATALOG_MISSING, reason);
+  }
   // A mistyped folder would otherwise surface later as "no such recipe", far from its cause.
   const modules = join(root, DIR.modules);
   if (!existsSync(modules)) throw new CanonError(ERROR_CODE.CATALOG_MISSING, messages.modules.catalogMissing(modules));

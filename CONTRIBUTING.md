@@ -10,7 +10,7 @@ Thanks for taking an interest. canon is maintained by one person, so the most us
 
 ## Setup
 
-You need Node 22.18 or later, `git` and `pnpm`. The engine has no dependencies and no build step.
+You need Node 22.18 or later, `git` and `pnpm`. The engine has no dependencies, and a clone runs from its sources with no build step; only the npm package is compiled.
 
 ```bash
 git clone https://github.com/aleneri97/canon.git
@@ -24,9 +24,10 @@ pnpm install        # development tools only: typescript, @types/node and Biome,
 pnpm run test:engine     # the engine's tests, against examples/catalog
 pnpm run typecheck       # tsc, nothing is emitted
 pnpm exec biome ci .     # format and lint
+pnpm run test:package    # packs the npm package, installs it in a temporary folder and uses it
 ```
 
-Biome is a development dependency pinned to an exact version, which is also the one `biome.json` names in its `$schema`, so `pnpm install` gives you the same Biome that CI runs. Bump the two together. CI runs these same three checks.
+Biome is a development dependency pinned to an exact version, which is also the one `biome.json` names in its `$schema`, so `pnpm install` gives you the same Biome that CI runs. Bump the two together. CI runs these same four checks.
 
 A change that can alter what a project receives should also pass the example catalog's matrix, which creates a project per module and runs `verify` in each (a few minutes, needs the network):
 
@@ -58,6 +59,10 @@ A behavior change has a test. A changed contract (the format of a catalog, a com
 ## Proposing a module for the example catalog
 
 The example is small on purpose. It shows how a catalog works; it is not a recommended stack. A module is accepted when it teaches something the others do not (slots, a scaffolder, command stages, a machine tool, a condition…), has a `guide.md`, names no person or private project, and `canon matrix --catalog examples/catalog` passes with it. Use the *Module for the example catalog* issue template first.
+
+## Releasing (maintainer)
+
+Set the version in `package.json` and `packages/cli/package.json`, move the changelog entries under it and push a tag `v<version>`. The [release workflow](.github/workflows/release.yml) checks the tag against the version, runs the checks and publishes to npm with trusted publishing, with no token stored. A version npm already has is left as it is.
 
 ## License
 

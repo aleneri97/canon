@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { catalogRootOrFail, findCatalogRoot, takeCatalogFlag } from '../src/catalog-root.ts';
-import { CANON_ROOT, CATALOG_ENV, ERROR_CODE, FLAG, LOCALE } from '../src/constants.ts';
+import { CANON_ROOT, CATALOG_ENV, ERROR_CODE, engineLayout, FLAG, LOCALE } from '../src/constants.ts';
 import { CanonError } from '../src/core.ts';
 import { loadCatalogDefaults } from '../src/modules.ts';
 import { EXAMPLE_ROOT, fixtureRoot } from './fixtures.ts';
@@ -82,4 +82,19 @@ test('an engine copied without its catalog still prints help, and create asks fo
 
   const pointed = run(FLAG.catalog, EXAMPLE_ROOT, 'help');
   assert.match(pointed.stdout, new RegExp(`catalog: ${EXAMPLE_ROOT}`));
+});
+
+test('the engine finds its own files from the sources of a clone and from the build of the package', () => {
+  assert.deepEqual(engineLayout('/repo/packages/cli/src'), {
+    root: '/repo',
+    sources: '/repo/packages/cli/src',
+    exampleCatalog: '/repo/examples/catalog',
+    installed: false,
+  });
+  assert.deepEqual(engineLayout('/app/node_modules/pkg/dist'), {
+    root: '/app/node_modules/pkg',
+    sources: '/app/node_modules/pkg/src',
+    exampleCatalog: '/app/node_modules/pkg/catalog',
+    installed: true,
+  });
 });

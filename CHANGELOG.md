@@ -4,6 +4,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-21
+
 ### Changed
 
 - The README starts with `npx canon-cli`, so canon can be tried without installing it, and lists Gitleaks as optional.
@@ -11,7 +13,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ### Fixed
 
 - In the example catalog, the pre-commit hook no longer fails when Gitleaks is not installed: it warns and lets the commit through. Before, the first commit of a new project failed on a machine without it.
-- The `create` menu no longer says that WebApp is Angular: the framework is the one your catalog recommends.
+- The `create` menu no longer says that WebApp is Angular, or that Default has a docs hub: both depend on your catalog.
 
 ## [0.2.1] - 2026-12-21
 
@@ -55,7 +57,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - `examples/catalog`: a small catalog that works, with twelve modules and three recipes.
 - Documentation: architecture, the catalog format and the command reference.
 
-[Unreleased]: https://github.com/aleneri97/canon/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/aleneri97/canon/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/aleneri97/canon/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/aleneri97/canon/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/aleneri97/canon/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/aleneri97/canon/compare/v0.1.0...v0.1.1

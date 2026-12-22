@@ -6,7 +6,7 @@ Created with canon on {{today}}.
 
 Gitleaks (secrets on every commit) is a binary, not an npm package: install it
 once with `brew install gitleaks`, or from https://github.com/gitleaks/gitleaks#installing.
-Without it, the pre-commit hook fails with "gitleaks: command not found".
+Without it, the pre-commit hook warns and the commit goes on without being scanned.
 
 `canon create` already ran `{{packageManager}} install`; after a fresh clone, run it yourself.
 

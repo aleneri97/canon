@@ -96,10 +96,10 @@
   "reviewEvery": "6 months",
   "watch": [
     "typescript has no hold: a framework bounds it through versions.json constraints, and a project without one gets the highest of its channel",
-    "Gitleaks is a binary, not an npm package: the hook fails without it and the README explains it",
+    "Gitleaks is a binary, not an npm package: the hook warns and lets the commit through without it, and the README explains it",
     "Biome's final write is load-bearing, not cosmetic: verbatimModuleSyntax breaks the code some ng add schematics write until Biome rewrites their imports",
     "git init comes first: the prepare script runs lefthook install, and pnpm install fails outside a git repository",
-    "the first commit runs after .canon.json is written (afterState), so it captures the finished tree, like ng new without --skip-git; it is allowed to fail (mayFail) since it depends on a git identity and on gitleaks being installed",
+    "the first commit runs after .canon.json is written (afterState), so it captures the finished tree, like ng new without --skip-git; it is allowed to fail (mayFail) since it depends on a git identity",
     "a foundation without a scaffold (Express) inherits the Node-only setup (`type: module`, the `typecheck` script, a strict tsconfig) but not the placeholder `src/index.ts`: it has its own entry, `src/main.ts`",
     "Biome leaves `*.md` out: from 2.6 it formats Markdown and reads a `---` front matter block as a setext heading; the Markdown here is written by people and agents, and its formatting is theirs"
   ],

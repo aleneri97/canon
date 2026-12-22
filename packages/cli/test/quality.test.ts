@@ -47,6 +47,13 @@ test('knip and Biome ignore the canon cache, and knip knows gitleaks is an exter
   assert.match(biome, /"!\*\*\/\.canon\.json"/);
 });
 
+test('a missing gitleaks warns instead of failing the commit', () => {
+  assert.match(
+    generated('lefthook.yml'),
+    /if command -v gitleaks [^\n]+; then\n\s+gitleaks git --staged [^\n]+;\n\s+else\n\s+echo "gitleaks is not installed/,
+  );
+});
+
 test('pnpm 11 does not block the install because of the lefthook script', () => {
   assert.match(generated('pnpm-workspace.yaml'), /allowBuilds:\n\s+lefthook: false/);
 });

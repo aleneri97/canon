@@ -4,7 +4,7 @@
   "status": "approved",
   "auto": true,
   "label": "Gitleaks",
-  "reason": "core-quality's pre-commit hook and its secrets script run the gitleaks binary; without it the first commit fails, so create says so up front",
+  "reason": "core-quality's pre-commit hook and its secrets script run the gitleaks binary; without it commits are not scanned for secrets, so create says so up front",
   "provides": [],
   "requires": ["quality"],
   "conflicts": [],

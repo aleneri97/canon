@@ -67,7 +67,7 @@ export const messages = {
         ],
       },
       {
-        title: 'In the canon repo',
+        title: 'On your catalog',
         entries: [
           [`canon ${COMMAND.catalog}`, 'guided add, remove or modify of the catalog; writes to modules/'],
           [
@@ -562,7 +562,7 @@ export const messages = {
     moduleGone: '(the module is no longer in the catalog)',
     toChange: 'To change it',
     editIn: (id: string): string => `edit  modules/${id}/`,
-    inCanonRepo: 'in the canon repo',
+    inCatalog: 'in your catalog',
     toStopReceiving: 'To stop receiving it',
     eject: (id: string): string => `canon eject ${id}`,
     notImplemented: '(not implemented)',
@@ -820,7 +820,7 @@ export const messages = {
 
     confirm: {
       remaining: 'What is left to do',
-      write: { label: 'Write the changes', hint: 'modifies the canon repo; undone if it does not load' },
+      write: { label: 'Write the changes', hint: 'modifies your catalog; undone if it does not load' },
       preview: { label: 'Only save a preview', hint: `in ${PREVIEW_DIR}/, does not touch the catalog` },
       discard: 'Discard',
     },

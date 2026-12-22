@@ -4,6 +4,13 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-21
+
+### Changed
+
+- `canon why`, `canon help` and `canon catalog` say "your catalog" where they said "the canon repo", which an installed package does not have.
+- First release published from GitHub Actions with trusted publishing, with provenance.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added
@@ -39,7 +46,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - `examples/catalog`: a small catalog that works, with twelve modules and three recipes.
 - Documentation: architecture, the catalog format and the command reference.
 
-[Unreleased]: https://github.com/aleneri97/canon/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/aleneri97/canon/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/aleneri97/canon/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/aleneri97/canon/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/aleneri97/canon/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/aleneri97/canon/releases/tag/v0.1.0

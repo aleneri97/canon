@@ -725,7 +725,7 @@ export function why(canonRoot: string, path: string, options: { history?: boolea
   ui.say();
   ui.say(`${INDENT}${ui.accent(messages.why.toChange)}`);
   for (const { id } of owners) {
-    ui.say(`${INDENT}${INDENT}${messages.why.editIn(id)}${INDENT}${ui.dim(messages.why.inCanonRepo)}`);
+    ui.say(`${INDENT}${INDENT}${messages.why.editIn(id)}${INDENT}${ui.dim(messages.why.inCatalog)}`);
   }
   ui.say(`${INDENT}${ui.accent(messages.why.toStopReceiving)}`);
   for (const { id } of owners) {

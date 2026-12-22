@@ -751,7 +751,7 @@ export const messages = {
   menu: {
     kinds: {
       default: { label: 'Default', hint: 'web + API monorepo with shared contracts and the docs hub, no questions' },
-      webapp: { label: 'WebApp', hint: 'Angular with your recommended picks' },
+      webapp: { label: 'WebApp', hint: 'a web app with your recommended picks' },
       api: { label: 'API' },
       fullstack: { label: 'WebApp + WebAPI', hint: 'the Default, with every choice on a board' },
       recipe: { label: 'Recipes', hint: 'a saved stack, opened on the board to adjust' },
